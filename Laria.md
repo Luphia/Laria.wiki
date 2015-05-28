@@ -7,13 +7,13 @@ Focus：高穿透性，高容錯性
 # Structure
 ![](https://github.com/Luphia/Flip/blob/Artista/resources/Laria_structure.png)
 ## Roles
-* Queen
-* Center
-* Authenticator
-* Node
-  * Truster
-  * Stranger
-* Observer
+* Queen: 賦予系統初始架構的核心
+* Center: 中介 Trust boundary 內外的訊息交換，具備公開的域名，並可提供一般使用者 web UI 操作 storage
+* Authenticator: 位於 Trust boundary 內
+* Node: 負責保存所有 storage 的 shard
+  * Truster: 可信賴的節點，必須維持 99% 以上的可用率，且每次服務中斷不可超過 10min
+  * Stranger: 由一般用戶安裝特定應用程式後而成的一般儲存節點，部分情況也可作為其他用戶的連線跳板
+* Observer: 紀錄系統中所有的資源用量，以及節點組成清單
 
 # Feature
 ![](https://github.com/Luphia/Flip/blob/Artista/resources/consistent_hash_ring.png)
